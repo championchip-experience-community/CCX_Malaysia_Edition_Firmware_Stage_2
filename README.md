@@ -57,7 +57,7 @@ x7 = 15
 
 ## 2. Full Firmware — Processor Validation
 
-For functional validation, use the complete firmware provided in this repository.
+For functional validation, use the complete `firmware.txt` provided in this repository.
 
 The firmware starts at:
 
@@ -106,6 +106,8 @@ end
 endmodule
 ```
 
+> **Important:** The code above contains only the first few instructions as an example. To test the **complete processor**, copy **all address/instruction lines from the provided `firmware.txt`** into the `case` statement of your Firmware IMEM block.
+
 Connect the block to your processor:
 
 ```text
@@ -120,8 +122,6 @@ Processor Instruction Address
     Processor Instruction
 ```
 
-The complete firmware file provided in this repository already contains all required address/instruction pairs.
-
 ### Checking the Result
 
 At the end of the firmware execution, register `x4` indicates the result:
@@ -133,4 +133,4 @@ x4 = 0xFFFFFFFF   -> FAIL
 
 Monitor `x4` during your simulation to verify the execution.
 
-> **Remember:** use the **small mock for a simple OpenLane test** and the **full firmware for functional simulation and processor validation**.
+> **Remember:** use the **small mock for a simple OpenLane test** and copy the **complete `firmware.txt`** into your IMEM block for full processor validation.
